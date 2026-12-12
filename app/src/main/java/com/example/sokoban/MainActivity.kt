@@ -116,6 +116,15 @@ class MainActivity : Activity() {
         )
 
         root.addView(actions)
+
+root.addView(TextView(this).apply {
+    text = "Sokoban © 2026 | Developed by zizobond17 | All Rights Reserved."
+    textSize = 10f
+    gravity = Gravity.CENTER
+    setTextColor(Color.LTGRAY)
+})setContentView(root)
+
+setContentView(root)
         setContentView(root)
     }
     private data class State(
