@@ -115,15 +115,18 @@ class MainActivity : Activity() {
             LinearLayout.LayoutParams(0, 48, 1f)
         )
 
-        root.addView(actions)
+    )        root.addView(actions)
 
-root.addView(TextView(this).apply {
-    text = "Sokoban © 2026 | Developed by zizobond17 | All Rights Reserved."
-    textSize = 10f
-    gravity = Gravity.CENTER
-    setTextColor(Color.LTGRAY)
-})setContentView(root)
+        root.addView(TextView(this).apply {
+            text = "Sokoban © 2026 | Developed by zizobond17 | All Rights Reserved."
+            textSize = 10f
+            gravity = Gravity.CENTER
+            setTextColor(Color.LTGRAY)
+        })
+
+        setContentView(root)
     }
+
     private data class State(
         val player: Pair<Int, Int>,
         val boxes: Set<Pair<Int, Int>>
