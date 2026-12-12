@@ -118,6 +118,10 @@ class MainActivity : Activity() {
         root.addView(actions)
         setContentView(root)
     }
+    private data class State(
+        val player: Pair<Int, Int>,
+        val boxes: Set<Pair<Int, Int>>
+    )
 
     inner class SokobanView : View(this@MainActivity) {
 
@@ -129,10 +133,6 @@ class MainActivity : Activity() {
 
         private var player = Pair(4, 4)
 
-        private data class State(
-            val player: Pair<Int, Int>,
-            val boxes: Set<Pair<Int, Int>>
-        )
 
         private val history = ArrayDeque<State>()
 
