@@ -50,6 +50,7 @@ class MainActivity : Activity() {
         root.addView(levelLabel)
 
         game = SokobanView()
+
         root.addView(
             game,
             LinearLayout.LayoutParams(
@@ -110,10 +111,6 @@ class MainActivity : Activity() {
 
         actions.addView(
             makeButton("تراجع") {
-        
-    }
-        actions.addView(
-            makeButton("تراجع") {
                 game.undo()
             },
             LinearLayout.LayoutParams(0, 48, 1f)
@@ -121,6 +118,7 @@ class MainActivity : Activity() {
 
         root.addView(actions)
 
+        // حقوق الملكية
         root.addView(TextView(this).apply {
             text = "Sokoban © 2026 | Developed by zizobond17 | All Rights Reserved."
             textSize = 10f
@@ -129,6 +127,8 @@ class MainActivity : Activity() {
         })
 
         setContentView(root)
+    }
+
     private data class State(
         val player: Pair<Int, Int>,
         val boxes: Set<Pair<Int, Int>>
@@ -143,7 +143,6 @@ class MainActivity : Activity() {
         private val boxes = mutableSetOf<Pair<Int, Int>>()
 
         private var player = Pair(4, 4)
-
 
         private val history = ArrayDeque<State>()
 
@@ -204,6 +203,7 @@ class MainActivity : Activity() {
             boxes.add(Pair(6, 5))
 
             player = Pair(4, 4)
+
             invalidate()
         }
 
@@ -218,31 +218,45 @@ class MainActivity : Activity() {
         fun undo() {
             if (history.isNotEmpty()) {
                 val old = history.removeLast()
+
                 player = old.player
+
                 boxes.clear()
                 boxes.addAll(old.boxes)
+
                 invalidate()
             }
         }
 
         fun move(dx: Int, dy: Int) {
-            val next = Pair(player.first + dx, player.second + dy)
+            val next = Pair(
+                player.first + dx,
+                player.second + dy
+            )
 
             if (walls.contains(next)) return
 
             if (boxes.contains(next)) {
-                val beyond = Pair(next.first + dx, next.second + dy)
+                val beyond = Pair(
+                    next.first + dx,
+                    next.second + dy
+                )
 
                 if (walls.contains(beyond) || boxes.contains(beyond)) {
                     return
                 }
 
-                history.addLast(State(player, boxes.toSet()))
+                history.addLast(
+                    State(player, boxes.toSet())
+                )
+
                 boxes.remove(next)
                 boxes.add(beyond)
 
             } else {
-                history.addLast(State(player, boxes.toSet()))
+                history.addLast(
+                    State(player, boxes.toSet())
+                )
             }
 
             player = next
@@ -272,6 +286,7 @@ class MainActivity : Activity() {
 
             // خلفية اللوحة
             paint.color = Color.rgb(35, 78, 39)
+
             canvas.drawRoundRect(
                 RectF(
                     startX - 8,
@@ -279,7 +294,9 @@ class MainActivity : Activity() {
                     startX + boardWidth + 8,
                     startY + boardHeight + 8
                 ),
-                12f, 12f, paint
+                12f,
+                12f,
+                paint
             )
 
             for (y in 0..8) {
@@ -321,6 +338,7 @@ class MainActivity : Activity() {
             canvas.drawRect(rect, paint)
 
             paint.color = Color.rgb(91, 166, 57)
+
             val cx = rect.centerX()
             val cy = rect.centerY()
 
@@ -341,27 +359,32 @@ class MainActivity : Activity() {
 
             canvas.drawLine(
                 rect.left, rect.top + h / 3,
-                rect.right, rect.top + h / 3, paint
+                rect.right, rect.top + h / 3,
+                paint
             )
 
             canvas.drawLine(
                 rect.left, rect.top + h * 2 / 3,
-                rect.right, rect.top + h * 2 / 3, paint
+                rect.right, rect.top + h * 2 / 3,
+                paint
             )
 
             canvas.drawLine(
                 rect.left + w / 2, rect.top,
-                rect.left + w / 2, rect.top + h / 3, paint
+                rect.left + w / 2, rect.top + h / 3,
+                paint
             )
 
             canvas.drawLine(
                 rect.left + w / 3, rect.top + h / 3,
-                rect.left + w / 3, rect.top + h * 2 / 3, paint
+                rect.left + w / 3, rect.top + h * 2 / 3,
+                paint
             )
 
             canvas.drawLine(
                 rect.left + w * 2 / 3, rect.top + h * 2 / 3,
-                rect.left + w * 2 / 3, rect.bottom, paint
+                rect.left + w * 2 / 3, rect.bottom,
+                paint
             )
         }
 
@@ -372,6 +395,7 @@ class MainActivity : Activity() {
             cell: Float
         ) {
             paint.color = blue
+
             canvas.drawCircle(
                 x + cell / 2,
                 y + cell / 2,
@@ -399,16 +423,19 @@ class MainActivity : Activity() {
             paint.color = Color.rgb(157, 143, 103)
             paint.style = Paint.Style.STROKE
             paint.strokeWidth = 2f
+
             canvas.drawRect(r, paint)
 
             canvas.drawLine(
                 r.left, r.centerY(),
-                r.right, r.centerY(), paint
+                r.right, r.centerY(),
+                paint
             )
 
             canvas.drawLine(
                 r.centerX(), r.top,
-                r.centerX(), r.bottom, paint
+                r.centerX(), r.bottom,
+                paint
             )
 
             paint.style = Paint.Style.FILL
@@ -424,11 +451,29 @@ class MainActivity : Activity() {
             val cy = y + cell / 2
 
             paint.color = Color.rgb(100, 112, 119)
-            canvas.drawCircle(cx, cy, cell * 0.30f, paint)
+
+            canvas.drawCircle(
+                cx,
+                cy,
+                cell * 0.30f,
+                paint
+            )
 
             paint.color = Color.BLACK
-            canvas.drawCircle(cx - cell * 0.09f, cy - cell * 0.04f, cell * 0.035f, paint)
-            canvas.drawCircle(cx + cell * 0.09f, cy - cell * 0.04f, cell * 0.035f, paint)
+
+            canvas.drawCircle(
+                cx - cell * 0.09f,
+                cy - cell * 0.04f,
+                cell * 0.035f,
+                paint
+            )
+
+            canvas.drawCircle(
+                cx + cell * 0.09f,
+                cy - cell * 0.04f,
+                cell * 0.035f,
+                paint
+            )
         }
     }
 }
