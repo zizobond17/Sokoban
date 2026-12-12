@@ -110,12 +110,16 @@ class MainActivity : Activity() {
 
         actions.addView(
             makeButton("تراجع") {
+        
+    }
+        actions.addView(
+            makeButton("تراجع") {
                 game.undo()
             },
             LinearLayout.LayoutParams(0, 48, 1f)
         )
 
-    )        root.addView(actions)
+        root.addView(actions)
 
         root.addView(TextView(this).apply {
             text = "Sokoban © 2026 | Developed by zizobond17 | All Rights Reserved."
@@ -125,8 +129,6 @@ class MainActivity : Activity() {
         })
 
         setContentView(root)
-    }
-
     private data class State(
         val player: Pair<Int, Int>,
         val boxes: Set<Pair<Int, Int>>
