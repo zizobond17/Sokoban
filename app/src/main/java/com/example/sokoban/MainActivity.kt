@@ -123,9 +123,6 @@ root.addView(TextView(this).apply {
     gravity = Gravity.CENTER
     setTextColor(Color.LTGRAY)
 })setContentView(root)
-
-setContentView(root)
-        setContentView(root)
     }
     private data class State(
         val player: Pair<Int, Int>,
